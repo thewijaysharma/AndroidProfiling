@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "LearnProfiling"
 include(":app")
+include(":macrobenchmark")

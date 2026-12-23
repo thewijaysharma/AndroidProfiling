@@ -29,6 +29,13 @@ android {
                 "proguard-rules.pro"
             )
         }
+
+        create("benchmark"){
+            initWith(getByName("release"))
+            isDebuggable = false
+            signingConfig =  signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -40,6 +47,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.profileinstaller)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
